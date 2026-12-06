@@ -1,0 +1,201 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHTFALL: Survivors — onepager</title>
+<style>
+  :root{
+    --bg:#08070d; --panel:#12101c; --panel2:#171327; --line:#2a2340;
+    --text:#ece8ff; --muted:#a79fc4; --gold:#ffcf6e; --violet:#b06cff;
+    --green:#63d68a; --red:#ff7a6b; --blue:#5fb4ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,Segoe UI,Roboto,Arial,sans-serif}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 64px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:26px 0 30px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);font-weight:700}
+  h1{font-size:clamp(38px,7vw,72px);line-height:.92;margin:10px 0 14px;letter-spacing:-.02em}
+  h1 span{display:block;font-size:.34em;letter-spacing:.34em;color:var(--gold);margin-top:12px;font-weight:600}
+  .lead{font-size:19px;color:var(--text);max-width:56ch}
+  .sub{color:var(--muted);max-width:58ch}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted)}
+  .badge b{color:var(--text)}
+  .orbit{position:relative;height:250px;border:1px solid var(--line);border-radius:22px;background:
+    radial-gradient(circle at 50% 45%,rgba(176,108,255,.22),transparent 55%),
+    radial-gradient(circle at 50% 50%,#0d0a17 0 38%,transparent 39%),
+    var(--panel)}
+  .orbit:before,.orbit:after{content:"";position:absolute;inset:18%;border:1px dashed rgba(255,207,110,.35);border-radius:50%}
+  .orbit:after{inset:30%;border-color:rgba(176,108,255,.35)}
+  .moon{position:absolute;left:50%;top:50%;width:86px;height:86px;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff6d8,#ffcf6e 55%,#b07a18);box-shadow:0 0 48px rgba(255,207,110,.35)}
+  .tag{position:absolute;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .tag.a{left:8%;top:14%}.tag.b{right:7%;top:22%}.tag.c{right:12%;bottom:14%}.tag.d{left:10%;bottom:18%}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .card h3{font-size:20px;margin:0 0 8px}
+  .card p{margin:0;color:var(--muted)}
+  .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+  .card li{margin:4px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .stat b{display:block;font-size:26px;color:var(--text);line-height:1}
+  .stat span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+  .loop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--muted)}
+  .step b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
+  .step i{font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.12em}
+  .wide{grid-column:1/-1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .timeline{margin:6px 0 0;padding:0;list-style:none}
+  .timeline li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.06);color:var(--muted)}
+  .timeline li:last-child{border-bottom:0}
+  .timeline b{color:var(--gold);font-size:13px}
+  .footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted);font-size:13px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1206;border-radius:12px;padding:11px 16px;font-weight:800;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  @media (max-width:820px){
+    .hero,.grid,.two{grid-template-columns:1fr}
+    .orbit{height:190px;order:-1}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .loop{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="kicker">Roguelike / Survivors · Browser · AI-assisted solo prototype</div>
+      <h1>NIGHTFALL<span>SURVIVORS</span></h1>
+      <p class="lead">Пять минут. Одно желание — дожить до рассвета.</p>
+      <p class="sub">Компактный roguelike-survivors: сам двигаешься, оружие бьёт само, каждый уровень — выбор усиления. Пять минут до победы, дальше — бесконечная ночь и новый рекорд.</p>
+      <div class="badges">
+        <span class="badge"><b>Жанр:</b> roguelike / survivors</span>
+        <span class="badge"><b>Платформа:</b> браузер, без установки</span>
+        <span class="badge"><b>Сессия:</b> 5 минут + endless</span>
+        <span class="badge"><b>Стек:</b> vanilla JS + Canvas 2D</span>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="https://kocmodecahthuk.github.io/nightfall-survivors/">Играть ↗</a>
+        <a class="btn ghost" href="https://github.com/KOCMODECAHTHUK/nightfall-survivors">Исходный код ↗</a>
+      </div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <div class="moon"></div>
+      <span class="tag a">волны</span>
+      <span class="tag b">апгрейды</span>
+      <span class="tag c">боссы</span>
+      <span class="tag d">рекорд</span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>5 мин</b><span>забег до рассвета</span></div>
+    <div class="stat"><b>4 + 7</b><span>оружия и пассивки</span></div>
+    <div class="stat"><b>4 + боссы</b><span>типа врагов, босс каждые 60 с</span></div>
+    <div class="stat"><b>30+ мин</b><span>игрового контента с повторами и endless</span></div>
+  </div>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Идея</h2>
+      <h3>Ночь сжимается. Ты становишься сильнее.</h3>
+      <p>Классическая петля survivors: толпа врагов давит, опыт сыпется, уровень открывает карточку усиления. Игрок собирает билд из оружия и пассивок и решает, чем рискнуть ради ещё одного уровня.</p>
+    </article>
+    <article class="card">
+      <h2>Что делает игрок</h2>
+      <ul>
+        <li>Двигается WASD / стрелками / touch-джойстиком.</li>
+        <li>Уклоняется от волн и собирает опыт.</li>
+        <li>Выбирает усиления: оружие, урон, скорость, живучесть, реген, магнетизм, броня.</li>
+        <li>Держится 5 минут, затем открывает endless и играет на рекорд.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Чем выделяется</h2>
+      <ul>
+        <li>Ноль зависимостей: без библиотек, сборки и ассетов — всё рисуется кодом.</li>
+        <li>Процедурный звук на WebAudio и мгновенный запуск по ссылке.</li>
+        <li>Плотная пятиминутная арка: понятный финиш и честный «ещё один забег».</li>
+        <li>Мобильное управление и сохранение рекорда в localStorage.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Почему интересно играть</h2>
+      <p>Каждый забег — новая комбинация оружия и пассивок. Риск (идти в толпу за опытом) против награды (новый уровень и сила). Босс каждые 60 секунд даёт цель и проверяет билд. Пять минут — достаточно коротко, чтобы попробовать ещё раз.</p>
+    </article>
+  </section>
+
+  <section class="card wide" style="margin-top:18px">
+    <h2>Игровой цикл</h2>
+    <div class="loop">
+      <div class="step"><i>01</i><b>Двигайся</b>Уклоняйся от волн и собирай опыт.</div>
+      <div class="step"><i>02</i><b>Уровень</b>Выбери карточку усиления.</div>
+      <div class="step"><i>03</i><b>Собери билд</b>Оружие + пассивки + синергия.</div>
+      <div class="step"><i>04</i><b>Держись</b>5 минут и боссы каждую минуту.</div>
+      <div class="step"><i>05</i><b>Победи</b>Рассвет, endless и новый рекорд.</div>
+    </div>
+  </section>
+
+  <section class="two" style="margin-top:18px">
+    <article class="card">
+      <h2>Коммерческий потенциал</h2>
+      <p>Веб-версия — быстрый вход и витрина. Дальше: Steam, мета-прогрессия между забегами, новые персонажи и оружие, ежедневные испытания и таблицы рекордов. Короткая сессия хорошо ложится на стримы и короткие видео.</p>
+    </article>
+    <article class="card">
+      <h2>План полной игры — 6 месяцев</h2>
+      <ul class="timeline">
+        <li><b>1–2 мес</b><span>3–4 биома, 8–10 оружий, 12+ пассивок, 6–8 боссов.</span></li>
+        <li><b>3 мес</b><span>Мета-прогрессия, персонажи, ежедневные забеги.</span></li>
+        <li><b>4 мес</b><span>Баланс, сложность, локализация, Steam-страница.</span></li>
+        <li><b>5 мес</b><span>Демо, плейтесты, полировка UI/звука.</span></li>
+        <li><b>6 мес</b><span>Релизная сборка и запуск.</span></li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card wide" style="margin-top:18px">
+    <h2>AI в процессе</h2>
+    <div class="two">
+      <div>
+        <h3 style="font-size:18px;margin:0 0 6px">Что делал я</h3>
+        <ul>
+          <li>Концепция, жанр, петля и ощущение игры.</li>
+          <li>Постановка задач, декомпозиция и приоритеты.</li>
+          <li>Проверка каждой итерации в браузере, отладка сценариев.</li>
+          <li>Балансировка, темп волн, решения по UX и финальный отбор.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:18px;margin:0 0 6px">Где помог AI</h3>
+        <ul>
+          <li>Генерация и рефакторинг модулей на JS/Canvas.</li>
+          <li>Отладочные сценарии, симуляции и проверка граничных случаев.</li>
+          <li>Черновики UI, текстов и звуковых решений.</li>
+          <li>Быстрые итерации там, где в одиночку ушло бы в разы больше времени.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Инструменты: OpenCode (AI-агент) + Claude/GPT-модели. Код проверялся и доводился вручную; за финальный результат отвечаю я.</p>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <b style="color:var(--text)">NIGHTFALL: Survivors</b><br>
+      Прототип для R&amp;D-отбора GamesUp42 · 2026
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="https://kocmodecahthuk.github.io/nightfall-survivors/">Играть ↗</a>
+      <a class="btn ghost" href="https://github.com/KOCMODECAHTHUK/nightfall-survivors">Код ↗</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
